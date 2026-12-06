@@ -7,5 +7,5 @@ https://wfcapaza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atl
 
 ### FIGMA
 ```text
-https://wfcapaza.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog?atlOrigin=eyJpIjoiYmY2ZTU0MmJiNGZkNDliODhhM2RiMjMyNDBhMjY5YmUiLCJwIjoiaiJ9
+https://www.figma.com/design/YTNKcLWDHekzx918UW1UFk/proyecto?node-id=0-1&t=l0ZlNrk505Nqro12-1
 ```
