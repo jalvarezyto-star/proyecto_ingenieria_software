@@ -12,14 +12,22 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import pe.unsa.autotaller.dao.VehiculoRepository;
+
 @Service
 @Transactional(readOnly = true)
 public class ClienteService {
 
     private final ClienteRepository clienteRepository;
+    private final VehiculoRepository vehiculoRepository;
 
-    public ClienteService(ClienteRepository clienteRepository) {
+    public ClienteService(
+            ClienteRepository clienteRepository,
+            VehiculoRepository vehiculoRepository) {
+
         this.clienteRepository = clienteRepository;
+        this.vehiculoRepository = vehiculoRepository;
+
     }
 
     public Page<ClienteResponse> listar(String buscar, Pageable pageable) {
@@ -86,8 +94,10 @@ public class ClienteService {
 
         Cliente cliente = buscarPorId(id);
 
-        // TODO: validar vehículos asociados
-        // cuando implementemos VehiculoRepository.
+        if (vehiculoRepository.existsByCliente_Id(id)) {
+
+            throw new ConflictException("No se puede eliminar el cliente porque tiene vehículos asociados");
+        }
 
         clienteRepository.delete(cliente);
     }
