@@ -24,13 +24,16 @@ public class VehiculoService {
 
     private final VehiculoRepository vehiculoRepository;
     private final ClienteRepository clienteRepository;
+    private final pe.unsa.autotaller.dao.OrdenServicioRepository ordenServicioRepository;
 
     public VehiculoService(
             VehiculoRepository vehiculoRepository,
-            ClienteRepository clienteRepository) {
+            ClienteRepository clienteRepository,
+            pe.unsa.autotaller.dao.OrdenServicioRepository ordenServicioRepository) {
 
         this.vehiculoRepository = vehiculoRepository;
         this.clienteRepository = clienteRepository;
+        this.ordenServicioRepository = ordenServicioRepository;
     }
 
     // LISTAR VEHICULOS
@@ -110,8 +113,9 @@ public class VehiculoService {
 
         Vehiculo vehiculo = buscarPorId(id);
 
-        // TODO: validar que no tenga órdenes asociadas
-        // cuando implementemos OrdenServicioRepository.
+        if (ordenServicioRepository.existsByVehiculo_Id(id)) {
+            throw new ConflictException("No se puede eliminar el vehículo porque tiene órdenes asociadas");
+        }
 
         vehiculoRepository.delete(vehiculo);
     }
