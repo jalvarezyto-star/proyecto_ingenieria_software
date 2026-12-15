@@ -1,5 +1,3 @@
-CREATE DATABASE autotaller_db;
+CREATE DATABASE IF NOT EXISTS autotaller_db;
 
-use autotaller_db;
-
-select * from cliente;
+USE autotaller_db;
